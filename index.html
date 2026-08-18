@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A focused appearance experience for Qwen38 Max Demo." />
+    <title>Qwen38 Max Demo</title>
+    <!-- This mirrors src/theme.ts; tests protect its key and precedence. -->
+    <script data-theme-bootstrap>
+      (function () {
+        var theme = null
+        try {
+          var saved = localStorage.getItem('qwen38-theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch (_) {}
+        if (!theme) {
+          try {
+            theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          } catch (_) {
+            theme = 'light'
+          }
+        }
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
